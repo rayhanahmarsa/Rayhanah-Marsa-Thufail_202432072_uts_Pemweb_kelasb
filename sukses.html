@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success - Message Sent</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: url('LB.png') no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Fredoka', sans-serif;
+            color: #b03459; /* Maroon */
+            text-align: center;
+        }
+
+        .success-box {
+            background-color: rgba(240, 229, 207, 0.9); /* Krem transparan */
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-width: 500px;
+            width: 90%;
+        }
+
+        h1 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 4rem;
+            margin: 0 0 10px 0;
+        }
+
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        /* Styling Video agar rapi */
+        .video-container {
+            width: 100%;
+            max-width: 350px;
+            margin: 0 auto 25px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 5px solid #b03459;
+            line-height: 0; /* Menghilangkan gap di bawah video */
+        }
+
+        video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .back-btn {
+            display: inline-block;
+            text-decoration: none;
+            background-color: #b03459;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            transform: scale(1.1);
+            background-color: #8a2846;
+        }
+    </style>
+</head>
+<body>
+    <div class="success-box">
+        <h1>THANK YOU!</h1>
+        <p>Your message has been sent successfully.</p>
+    <div class="video-container">
+    <video id="successVideo" loop playsinline>
+        <source src="tq.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+</div>
+
+<a href="contact.html" class="back-btn">Back to Contact</a>
+    </div>
+
+<script>
+    const vdoc = document.getElementById('successVideo');
+    const btn = document.getElementById('unmuteBtn');
+
+    // Coba putar otomatis
+    window.addEventListener('load', () => {
+        vdoc.play().catch(error => {
+            console.log("Autoplay diblokir browser, butuh interaksi user.");
+        });
+    });
+
+    function playWithSound() {
+        vdoc.muted = false; // Matikan mute
+        vdoc.play();
+        btn.style.display = 'none'; // Sembunyikan tombol setelah diklik
+    }
+</script>
+
+</body>
+</html>
